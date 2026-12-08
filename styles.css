@@ -137,11 +137,14 @@ code, pre { font-family: var(--mono); }
   background: radial-gradient(ellipse 52% 50% at 50% 46%,
     rgba(10,132,255,.17) 0%, rgba(10,132,255,.06) 42%, rgba(10,132,255,0) 72%);
 }
-/* 桥的拱线：落在文字区之外，压在录屏之下，不抢标题 */
+/* logo 的横扫：压在首屏底部作为一道弧形地平线，压在文字与录屏之下，不抢标题。
+   用 logo.svg 而非 logo.png：SVG 的 viewBox 已紧贴墨迹裁切，无留白可直接定位；
+   矢量在低透明度下也不发糊，PNG 在这个透明度下会露出方块边界。
+   下沉到 bottom:-300 是因为横扫的顶点会抬到文字区正中，旧桥拱是居中拱形、不存在这个问题。 */
 .hero-mark {
-  position: absolute; left: 50%; bottom: -340px;
-  width: 820px; height: 820px; margin-left: -410px;
-  opacity: .05; pointer-events: none; z-index: 0;
+  position: absolute; left: 50%; bottom: -300px;
+  width: 1180px; height: 910px; margin-left: -590px;
+  opacity: .03; pointer-events: none; z-index: 0;
 }
 .vignette {
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
